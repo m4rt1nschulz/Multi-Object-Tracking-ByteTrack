@@ -1,5 +1,9 @@
 # Bases de datos y modelos
 data/
+
+# Código de terceros descargado (TrackEval: ver scripts/evaluate.py) y resultados regenerables
+third_party/
+results/
 *.npy
 *.pth
 *.pt

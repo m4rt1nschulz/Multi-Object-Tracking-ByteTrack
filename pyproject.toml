@@ -1,0 +1,35 @@
+[project]
+name = "multi-object-tracking-bytetrack"
+version = "0.1.0"
+description = "Implementación propia de SORT y BYTE (ByteTrack) sobre MOT17 — Proyecto 5, EL7008"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",          # linear_sum_assignment (algoritmo húngaro)
+    "pandas>=2.0",          # notebooks de exploración
+    "opencv-python>=4.8",   # lectura de imágenes, dibujo y ventanas (versión CON interfaz gráfica)
+    "matplotlib>=3.7",      # notebooks y gráficos del informe
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ipykernel>=6",         # para usar el entorno .venv como kernel de los notebooks en VSCode
+]
+appearance = [              # Parte 2: embeddings de apariencia con ResNet (preentrenada en ImageNet)
+    "torch>=2.2",
+    "torchvision>=0.17",
+]
+
+video = [                   # Parte 3.3: detector COCO (personas, autos, buses...) para videos propios
+    "ultralytics>=8.3",
+]
+
+[tool.uv]
+package = false             # proyecto de scripts, no una librería instalable
+default-groups = ["dev", "appearance", "video"]   # `uv sync` instala todo
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]          # permite `from src... import ...` en los tests
