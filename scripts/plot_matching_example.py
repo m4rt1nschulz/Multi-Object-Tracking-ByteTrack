@@ -1,4 +1,4 @@
-"""Herramienta gráfica para verificar la asociación húngara (sugerencia del tutor).
+"""Herramienta gráfica para verificar la asociación húngara.
 
 Dibujo:
     - par asociado: track (continuo) y detección (punteada) del MISMO color, unidos por una línea

@@ -45,7 +45,7 @@ def test_iou_con_conjunto_vacio():
     assert iou_matrix([[0, 0, 10, 10]], np.empty((0, 4))).shape == (1, 0)
 
 
-# ------------------------------------------------- casos pedidos por Luis
+# ------------------------------------------------------- casos de referencia
 def test_caso1_cinco_tracks_con_cinco_detecciones_desordenadas():
     tracks = cajas_separadas(5)
     orden = np.array([3, 0, 4, 1, 2])
