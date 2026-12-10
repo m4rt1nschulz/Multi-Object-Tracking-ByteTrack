@@ -1,4 +1,4 @@
-"""Demo del filtro de Kalman propio siguiendo UNA caja (sugerencia del tutor).
+"""Demo del filtro de Kalman propio siguiendo UNA caja.
 
     Verde : estimación del filtro de Kalman
     Rojo  : detección actual (observación ruidosa)
