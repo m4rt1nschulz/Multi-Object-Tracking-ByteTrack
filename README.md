@@ -80,6 +80,9 @@ uv run python scripts/find_highlights.py --part byte   # frames donde BYTE sigue
 uv run python scripts/find_highlights.py --part cmc    # cambios de identidad que la CMC evita
 uv run python scripts/find_highlights.py --part app    # cambios de identidad que la apariencia evita
 
+# Tablas del informe (informe/tablas/*.tex), generadas desde los CSV de results/ (sin números a mano)
+uv run python scripts/make_tables.py
+
 # Parte 3.3: video propio (entrada del DIE, 60 FPS, personas) con conteo SORT vs BYTE
 uv run python scripts/track_video.py --video data/videos/entrada_die_01.mov --classes person \
     --stride 2 --line 620 620 980 980 --save results/video_propio/entrada_die_01_demo.mp4 \
@@ -205,7 +208,7 @@ notebooks/          exploración de datos y extracción de detecciones en Colab
 | `src/tracker/*` (Kalman, IoU, asignación, ciclo de vida, SORT, BYTE) | **Nuevo** (implementación propia; no se copió código de `ifzhang/ByteTrack`) |
 | `src/cmc/*` (estimador, máscara de personas, transformación del estado), `src/appearance/*` | **Nuevo** (Parte 2) |
 | `src/counting.py`, `src/failure_analysis.py` | **Nuevo** (Parte 3) |
-| `src/utils/*`, `src/pipeline.py`, `src/evaluation.py`, `scripts/*` (incluye `demo.py`, `video_to_frames.py`, `find_highlights.py`, `make_diagrams.py`, `plot_*_example.py`), `tests/*` | **Nuevo** |
+| `src/utils/*`, `src/pipeline.py`, `src/evaluation.py`, `scripts/*` (incluye `demo.py`, `video_to_frames.py`, `find_highlights.py`, `make_diagrams.py`, `make_tables.py`, `plot_*_example.py`), `tests/*` | **Nuevo** |
 | Asignación lineal (algoritmo húngaro) | Librería **scipy** (`scipy.optimize.linear_sum_assignment`) |
 | ORB, emparejamiento de descriptores y `findHomography` con RANSAC | Librería **OpenCV** |
 | Arquitectura y pesos ResNet | Librería **torchvision** (pesos ImageNet) |
